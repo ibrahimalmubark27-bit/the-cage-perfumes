@@ -2,6 +2,9 @@ import { useEffect, useState } from "react";
 import { AccountModal } from "./components/AccountModal";
 import { CartDrawer } from "./components/CartDrawer";
 import { Categories } from "./components/Categories";
+import { Cursor, Marquee } from "./components/Effects";
+import { Intro } from "./components/Intro";
+import { Ritual } from "./components/Ritual";
 import { ErrorBoundary } from "./components/ErrorBoundary";
 import { FeaturedProducts } from "./components/FeaturedProducts";
 import { Features } from "./components/Features";
@@ -20,7 +23,7 @@ import { StoreProvider, useStore } from "./store";
 import { cn } from "./utils/cn";
 
 function Site() {
-  const { t, scrollTo } = useStore();
+  const { t, lang, scrollTo } = useStore();
   const [showTop, setShowTop] = useState(false);
 
   useEffect(() => {
@@ -32,18 +35,30 @@ function Site() {
 
   return (
     <div className="min-h-screen bg-cream-50 text-ink-900">
+      <Intro />
+      <Cursor />
       <Header />
 
       {/* Sections sit inside a thin page frame, as in the brand design */}
       <main className="px-3 sm:px-4 lg:px-[1.5vw]">
         <Hero />
         <Features />
+        <Marquee
+          words={
+            lang === "ar"
+              ? ["عود", "ورد طائفي", "زعفران", "عنبر", "مسك", "صندل"]
+              : ["Oud", "Taif Rose", "Saffron", "Amber", "Musk", "Sandalwood"]
+          }
+        />
         <Signature />
         <ErrorBoundary inline>
           <Categories />
         </ErrorBoundary>
         <ErrorBoundary inline>
           <FeaturedProducts />
+        </ErrorBoundary>
+        <ErrorBoundary inline>
+          <Ritual />
         </ErrorBoundary>
         <Story />
         <Testimonials />

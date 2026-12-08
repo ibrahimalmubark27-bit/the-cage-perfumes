@@ -3,6 +3,7 @@ import { formatPrice } from "../i18n";
 import { useStore, type ShopCategory } from "../store";
 import { cn } from "../utils/cn";
 import { BagIcon, LongArrowIcon, SparkIcon } from "./Icons";
+import { Tilt } from "./Effects";
 import { Reveal, SectionHeading, Stars } from "./ui";
 
 const TABS: ShopCategory[] = ["all", "perfumes", "incense", "gifts"];
@@ -86,6 +87,7 @@ function ProductCard({ product, index }: { product: Product; index: number }) {
   return (
     <Reveal delay={(index % 4) * 90} className={CARD_WIDTH}>
       <article className="group">
+        <Tilt className="rounded-xl">
         <div
           role="button"
           tabIndex={0}
@@ -133,6 +135,7 @@ function ProductCard({ product, index }: { product: Product; index: number }) {
             {t.shop.add}
           </button>
         </div>
+        </Tilt>
 
         <div className="mt-5 flex items-start justify-between gap-4">
           <div className="min-w-0">

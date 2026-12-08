@@ -6,7 +6,7 @@ import { Logo } from "./Logo";
 import { IconButton } from "./ui";
 
 /** Sections inside <main>, in display order → navigation item they belong to. */
-const NAV_BY_SECTION = ["home", "home", "home", "collections", "shop", "about", "about", "about"];
+const NAV_BY_SECTION = ["home", "home", "home", "collections", "shop", "shop", "about", "about", "about"];
 
 export function Header() {
   const { t, lang, setLang, cartCount, openCart, openSearch, openAccount, scrollTo } = useStore();
