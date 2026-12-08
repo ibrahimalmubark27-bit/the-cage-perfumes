@@ -335,3 +335,12 @@
 /* Cards flying in from the sides must never widen the page on phones. */
 #collections,
 #shop { overflow-x: clip; }
+
+/* Tablets: the photo fills the hero and the copy sits on its marble side,
+   as in the client's concept — no bottom fade needed. */
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .hero-mask {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
