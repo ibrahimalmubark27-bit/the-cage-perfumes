@@ -189,7 +189,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const shopCategory = useCallback(
     (next: ShopCategory) => {
       setCategory(next);
-      scrollTo("shop");
+      scrollTo(next === "all" ? "shop" : `shop-${next}`);
     },
     [scrollTo]
   );
