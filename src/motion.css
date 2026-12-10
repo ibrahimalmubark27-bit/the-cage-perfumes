@@ -344,3 +344,61 @@
     mask-image: none;
   }
 }
+
+/* ——— Dark hero: real products in rising arches ——— */
+.hero-dark {
+  background:
+    radial-gradient(120% 80% at 75% 40%, #2a241c 0%, #15130f 55%, #0e0d0b 100%);
+}
+.hero-dark__glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(38% 50% at 68% 46%, rgb(201 169 97 / 0.22), transparent 70%),
+    radial-gradient(30% 40% at 10% 90%, rgb(201 169 97 / 0.08), transparent 70%);
+}
+.hero-shimmer--dark .split-char {
+  background-image: linear-gradient(100deg, var(--color-cream-50) 0%, var(--color-cream-50) 40%, var(--color-gold-300) 50%, var(--color-cream-50) 60%, var(--color-cream-50) 100%);
+}
+
+.hero-arches { perspective: 1400px; }
+.arch {
+  transform: translate3d(calc(var(--px, 0px) * var(--d)), calc(var(--py, 0px) * var(--d)), 0);
+  will-change: transform;
+}
+.arch__photo {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 999px 999px 6px 6px;
+  box-shadow: 0 40px 80px -30px rgb(0 0 0 / 0.75), 0 0 0 1px rgb(201 169 97 / 0.35);
+  clip-path: inset(100% 0 0 0 round 999px 999px 6px 6px);
+  transition: clip-path 1.5s var(--ease-out-expo) var(--delay);
+}
+.arch__photo img {
+  transform: scale(1.25) translateY(6%);
+  transition: transform 2.2s var(--ease-out-expo) var(--delay);
+}
+.arch__frame {
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--color-gold-400);
+  border-radius: 999px 999px 6px 6px;
+  transform: translate(14px, 14px);
+  opacity: 0;
+  transition:
+    opacity 1s ease calc(var(--delay) + 700ms),
+    transform 1.6s var(--ease-out-expo) calc(var(--delay) + 700ms);
+}
+[dir="rtl"] .arch__frame { transform: translate(-14px, 14px); }
+.is-in .arch__photo { clip-path: inset(0 0 0 0 round 999px 999px 6px 6px); }
+.is-in .arch__photo img { transform: none; }
+.is-in .arch__frame { opacity: 0.8; transform: translate(10px, 10px); }
+[dir="rtl"] .is-in .arch__frame { transform: translate(-10px, 10px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .arch, .arch__photo, .arch__photo img, .arch__frame { transition: none; transform: none; }
+  .arch__photo { clip-path: none; }
+  .arch__frame { opacity: 0.8; }
+}

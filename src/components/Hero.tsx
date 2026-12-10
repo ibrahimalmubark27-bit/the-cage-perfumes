@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { images } from "../assets/images";
 import { useStore } from "../store";
 import { cn } from "../utils/cn";
@@ -30,20 +30,13 @@ function SplitLine({ text, delay, className }: { text: string; delay: number; cl
   );
 }
 
-const STRIPS = 7;
-
-/**
- * The real photograph, cut into vertical strips that fall in from above and
- * below in turn and lock together — a gold seam flashes along each join.
- * Starts once the opening intro has lifted.
- */
-function PhotoStrips({ src, alt }: { src: string; alt: string }) {
+/** Waits for the opening intro to lift (or starts right away when there is none). */
+function useIntroDone() {
   const [go, setGo] = useState(false);
-
   useEffect(() => {
     let timer = 0;
     const start = () => {
-      timer = window.setTimeout(() => setGo(true), 250);
+      timer = window.setTimeout(() => setGo(true), 200);
     };
     if (document.querySelector(".intro")) window.addEventListener("intro:lift", start, { once: true });
     else start();
@@ -52,28 +45,31 @@ function PhotoStrips({ src, alt }: { src: string; alt: string }) {
       window.removeEventListener("intro:lift", start);
     };
   }, []);
+  return go;
+}
 
+/** A real product photograph in an arched frame, with an offset gold outline. */
+function Arch({
+  src,
+  alt,
+  className,
+  delay,
+  depth,
+  position = "50% 50%",
+}: {
+  src: string;
+  alt: string;
+  className: string;
+  delay: number;
+  depth: number;
+  position?: string;
+}) {
   return (
-    <div className={cn("strips absolute inset-0", go && "strips--go")} role="img" aria-label={alt}>
-      {Array.from({ length: STRIPS }, (_, i) => (
-        <div
-          key={i}
-          className={cn("strip", i % 2 ? "strip--up" : "strip--down")}
-          style={{
-            left: `${(i * 100) / STRIPS}%`,
-            width: `calc(${100 / STRIPS}% + 1px)`,
-            transitionDelay: `${i * 110}ms`,
-          }}
-        >
-          <img
-            src={src}
-            alt=""
-            className="strip__img object-cover object-[50%_72%]"
-            style={{ width: `${STRIPS * 100}%`, marginLeft: `-${i * 100}%` }}
-          />
-          {i > 0 && <span className="strip__seam" style={{ animationDelay: `${900 + i * 110}ms` }} />}
-        </div>
-      ))}
+    <div className={cn("arch absolute", className)} style={{ "--d": depth, "--delay": `${delay}ms` } as CSSProperties}>
+      <span className="arch__frame" aria-hidden="true" />
+      <div className="arch__photo">
+        <img src={src} alt={alt} className="h-full w-full object-cover" style={{ objectPosition: position }} />
+      </div>
     </div>
   );
 }
@@ -82,6 +78,7 @@ export function Hero() {
   const { t, lang, scrollTo } = useStore();
   const rtl = lang === "ar";
   const stage = useRef<HTMLDivElement>(null);
+  const go = useIntroDone();
 
   // Pointer + scroll parallax on the photograph (desktop pointers only).
   useEffect(() => {
@@ -116,54 +113,76 @@ export function Hero() {
   }, []);
 
   return (
-    <section id="home" className="marble relative overflow-hidden pt-[72px] lg:pt-[clamp(104px,10.5vw,152px)]">
-      <div className="relative grid md:min-h-[min(78vw,calc(100svh-72px))] lg:min-h-[min(60vw,calc(100svh-10.5vw-24px))] lg:grid-cols-[42%_58%]">
+    <section id="home" className="hero-dark relative overflow-hidden pt-[72px] text-cream-50 lg:pt-[clamp(104px,10.5vw,152px)]">
+      <div aria-hidden="true" className="hero-dark__glow" />
+      <div className="relative mx-auto grid max-w-[1500px] items-center gap-6 px-6 pb-20 pt-10 sm:px-10 lg:min-h-[min(56vw,calc(100svh-10.5vw))] lg:grid-cols-[44%_56%] lg:gap-0 lg:px-[6vw] lg:pb-24 lg:pt-6">
         {/* Copy */}
-        <div className="relative z-10 order-last mt-4 flex items-center px-6 pb-16 pt-0 sm:px-10 md:order-none md:col-start-1 md:row-start-1 md:mt-0 md:max-w-[50%] md:py-16 md:ps-10 lg:col-start-1 lg:max-w-none lg:pe-8 lg:ps-[12vw]">
-          <div>
-            <p className="animate-fade-up mb-6 flex items-center gap-4 text-[11px] uppercase tracking-[0.42em] text-gold-600 lg:mb-8 lg:text-[13px]" style={{ animationDelay: "100ms" }}>
-              <span className="h-px w-10 bg-gold-500" />
-              {rtl ? "دار العطور" : "Maison de Parfum"}
-            </p>
+        <div className="relative z-10 order-last lg:order-none">
+          <p className="animate-fade-up mb-6 flex items-center gap-4 text-[11px] uppercase tracking-[0.42em] text-gold-300 lg:mb-8 lg:text-[13px]" style={{ animationDelay: "100ms" }}>
+            <span className="h-px w-10 bg-gold-400" />
+            {rtl ? "دار العطور والبخور" : "Maison de Parfum"}
+          </p>
 
-            <h1 className="font-display text-[clamp(3.1rem,7.8vw,7.25rem)] leading-[1.02] tracking-[-0.02em] text-ink-900">
-              <SplitLine text={t.hero.title1} delay={250} />
-              <SplitLine text={t.hero.title2} delay={650} className="hero-shimmer italic" />
-            </h1>
+          <h1 className="font-display text-[clamp(3rem,6.6vw,6.4rem)] leading-[1.02] tracking-[-0.02em] text-cream-50">
+            <SplitLine text={t.hero.title1} delay={250} />
+            <SplitLine text={t.hero.title2} delay={650} className="hero-shimmer hero-shimmer--dark italic" />
+          </h1>
 
-            <div className="hero-rule mt-9 h-[2px] w-[77px] bg-gold-500" />
+          <div className="hero-rule mt-8 h-[2px] w-[77px] bg-gold-400" />
 
-            <p
-              className="animate-fade-up mt-9 max-w-[30.5rem] font-display text-[clamp(1.3rem,2.5vw,2.25rem)] leading-[1.25] text-ink-900"
-              style={{ animationDelay: "1300ms" }}
+          <p
+            className="animate-fade-up mt-8 max-w-[28rem] text-[clamp(1.05rem,1.5vw,1.3rem)] leading-[1.7] text-cream-200/80"
+            style={{ animationDelay: "1300ms" }}
+          >
+            {t.hero.text}
+          </p>
+
+          <div className="animate-fade-up mt-10 flex flex-wrap items-center gap-6 lg:mt-12" style={{ animationDelay: "1450ms" }}>
+            <Button variant="gold" onClick={() => scrollTo("shop")} className="btn-sheen">
+              {t.hero.cta}
+            </Button>
+            <button
+              type="button"
+              onClick={() => scrollTo("collections")}
+              className="text-xs font-medium uppercase tracking-[0.24em] text-cream-200/80 underline-offset-8 transition-colors hover:text-gold-300 hover:underline"
             >
-              {t.hero.text}
-            </p>
-
-            <div className="animate-fade-up mt-12 flex flex-wrap items-center gap-8 lg:mt-14" style={{ animationDelay: "1450ms" }}>
-              <Button onClick={() => scrollTo("shop")} className="btn-sheen">
-                {t.hero.cta}
-              </Button>
-            </div>
+              {t.signature.link}
+            </button>
           </div>
         </div>
 
-        {/* Visual — the real photograph assembles itself from falling strips */}
-        <div ref={stage} className="hero-stage relative aspect-[4/5] sm:aspect-[4/3] md:col-start-1 md:row-start-1 md:aspect-auto lg:col-start-2">
-          <div className="hero-mask absolute inset-0 overflow-hidden">
-            <div className="hero-photo absolute inset-[-4%]">
-              <PhotoStrips
-                src={images.hero}
-                alt={rtl ? "بكج ذا كيج: بخور سحر العود ومرش Eagle أمام كيس الهدايا على قماش ساتان" : "The Cage gift bag with Sehr Al Oud bakhoor and the Eagle spray on white satin"}
-              />
-            </div>
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 hidden bg-gradient-to-r from-cream-50/90 via-cream-50/45 via-45% to-transparent to-70% md:block lg:hidden rtl:bg-gradient-to-l"
-            />
-            <div className="hero-light" aria-hidden="true" />
-            <GoldDust density={0.00012} />
-          </div>
+        {/* Visual — three real product photographs in arches that rise into place */}
+        <div
+          ref={stage}
+          className={cn("hero-arches relative mx-auto aspect-[1/1] w-full max-w-[640px] lg:aspect-[1/0.92] lg:max-w-none", go && "is-in")}
+          role="img"
+          aria-label={rtl ? "منتجات ذا كيج: بخور سحر العود وعبق المسك ومرش Eagle" : "The Cage: Sehr Al Oud and Abaq Al Misk bakhoor with the Eagle spray"}
+        >
+          <Arch
+            src={images.abaqAlmisk}
+            alt=""
+            className="start-0 top-[14%] h-[60%] w-[29%]"
+            delay={250}
+            depth={0.6}
+            position="45% 55%"
+          />
+          <Arch
+            src={images.sehrAloud}
+            alt=""
+            className="start-[32%] top-0 z-10 h-[92%] w-[38%]"
+            delay={0}
+            depth={1}
+            position="50% 45%"
+          />
+          <Arch
+            src={images.eagle500}
+            alt=""
+            className="end-0 top-[28%] h-[62%] w-[26%]"
+            delay={450}
+            depth={0.75}
+            position="50% 62%"
+          />
+          <GoldDust density={0.00016} />
         </div>
       </div>
 
