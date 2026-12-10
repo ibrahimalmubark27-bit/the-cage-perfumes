@@ -17,8 +17,8 @@ export function Story() {
               src={images.story}
               alt={
                 lang === "ar"
-                  ? "ميزان نحاسي وعود وورد مجفف في مشغل العطار"
-                  : "Brass scale, oud chips and rose buds on a perfumer's marble bench"
+                  ? "كيس هدايا ذا كيج مع بخور عبق المسك ومرش Eagle"
+                  : "The Cage gift bag with Abaq Al Misk bakhoor and the Eagle spray"
               }
               loading="lazy"
               className="h-full w-full object-cover"

@@ -68,7 +68,7 @@ function PhotoStrips({ src, alt }: { src: string; alt: string }) {
           <img
             src={src}
             alt=""
-            className="strip__img object-cover object-[80%_center] md:object-[100%_center] lg:object-[85%_center]"
+            className="strip__img object-cover object-[50%_72%]"
             style={{ width: `${STRIPS * 100}%`, marginLeft: `-${i * 100}%` }}
           />
           {i > 0 && <span className="strip__seam" style={{ animationDelay: `${900 + i * 110}ms` }} />}
@@ -151,10 +151,10 @@ export function Hero() {
         {/* Visual — the real photograph assembles itself from falling strips */}
         <div ref={stage} className="hero-stage relative aspect-[4/5] sm:aspect-[4/3] md:col-start-1 md:row-start-1 md:aspect-auto lg:col-start-2">
           <div className="hero-mask absolute inset-0 overflow-hidden">
-            <div className={cn("hero-photo absolute inset-[-4%]", rtl && "-scale-x-100")}>
+            <div className="hero-photo absolute inset-[-4%]">
               <PhotoStrips
                 src={images.hero}
-                alt={rtl ? "قنينة عطر سوداء داخل قفص ذهبي على قاعدة رخامية" : "Black perfume bottle inside a golden cage on a marble pedestal"}
+                alt={rtl ? "بكج ذا كيج: بخور سحر العود ومرش Eagle أمام كيس الهدايا على قماش ساتان" : "The Cage gift bag with Sehr Al Oud bakhoor and the Eagle spray on white satin"}
               />
             </div>
             <div

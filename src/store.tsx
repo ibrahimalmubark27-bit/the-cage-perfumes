@@ -2,7 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useState, type React
 import { dict, type Dict, type Lang } from "./i18n";
 import { getProduct, priceFor, type Product } from "./data/products";
 
-export type ShopCategory = "all" | "perfumes" | "incense" | "gifts";
+export type ShopCategory = "all" | "bakhoor" | "perfumes" | "sprays" | "packages";
 
 export interface CartItem {
   key: string;

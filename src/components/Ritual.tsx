@@ -9,7 +9,7 @@ import { Button, Reveal } from "./ui";
 export function Ritual() {
   const { lang, addToCart, openCart, notify, t } = useStore();
   const rtl = lang === "ar";
-  const product = getProduct("royal-bakhoor");
+  const product = getProduct("sehr-al-oud");
 
   const steps = rtl
     ? [
@@ -34,7 +34,7 @@ export function Ritual() {
       <div className="grid lg:grid-cols-2">
         <div className="relative aspect-[6/5] overflow-hidden lg:aspect-auto lg:min-h-[760px]">
           <img
-            src={images.catIncense}
+            src={images.sehrAloud}
             alt={rtl ? "مبخرة سوداء بغطاء ذهبي مع قطع العود" : "Black bukhoor burner with gold lid beside oud chips"}
             loading="lazy"
             className="absolute inset-0 h-full w-full object-cover object-[60%_center]"

@@ -10,7 +10,7 @@ const LINK =
 const SOCIAL =
   "flex h-10 w-10 items-center justify-center rounded-full border border-ink-900/15 text-ink-900 transition-colors duration-200 hover:border-ink-900 hover:bg-ink-900 hover:text-gold-300";
 
-const SHOP_COLUMNS = ["perfumes", "incense", "gifts"] as const;
+const SHOP_COLUMNS = ["bakhoor", "perfumes", "sprays", "packages"] as const;
 
 export function Footer() {
   const { t, lang, setLang, scrollTo, shopCategory } = useStore();

@@ -1,6 +1,5 @@
 import { images } from "../assets/images";
 import { useStore } from "../store";
-import { cn } from "../utils/cn";
 import { Button, Reveal } from "./ui";
 
 export function Signature() {
@@ -14,9 +13,9 @@ export function Signature() {
         <img
           src={images.signatureWide}
           alt={
-            rtl ? "قنينة عطر كريستالية بجانب زهرة ياسمين" : "Clear crystal perfume bottle beside a jasmine blossom in warm light"
+            rtl ? "مرش Seagull بحجم 250 مل على قماش ساتان" : "The 250 ml Seagull spray resting on soft satin"
           }
-          className={cn("h-full w-full object-cover object-[88%_50%] lg:object-[100%_50%]", rtl && "-scale-x-100")}
+          className="h-full w-full object-cover object-[50%_60%] lg:object-[80%_60%]"
         />
       </div>
       <div

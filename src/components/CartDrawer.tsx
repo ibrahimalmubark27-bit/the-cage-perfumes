@@ -112,13 +112,13 @@ export function CartDrawer() {
                 const name = lang === "ar" ? product.nameAr : product.name;
                 return (
                   <li key={item.key} className="flex gap-4 py-5">
-                    <img src={product.image} alt="" className="h-24 w-20 shrink-0 rounded-lg bg-cream-200 object-cover" />
+                    <img src={size?.image ?? product.image} alt="" className="h-24 w-20 shrink-0 rounded-lg bg-cream-200 object-cover" />
                     <div className="flex min-w-0 flex-1 flex-col">
                       <div className="flex items-start justify-between gap-3">
                         <div className="min-w-0">
                           <p className="truncate font-display text-xl leading-tight text-ink-900">{name}</p>
                           <p className="mt-1 text-sm text-ink-500" dir="auto">
-                            {size?.label}
+                            {lang === "ar" ? size?.labelAr : size?.label}
                           </p>
                         </div>
                         <button

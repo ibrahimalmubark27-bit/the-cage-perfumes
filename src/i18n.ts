@@ -20,20 +20,23 @@ const en = {
   collections: {
     eyebrow: "Explore",
     title: "Our Collections",
-    text: "Three worlds of luxury, crafted with care in every detail.",
+    text: "Four worlds of luxury, crafted with care in every detail.",
     items: {
-      perfumes: { title: "Perfumes", text: "Eaux de parfum & discovery sets" },
-      incense: { title: "Incense", text: "Bakhoor & precious oud" },
-      gifts: { title: "Gift Sets", text: "Curated sets in signature boxes" },
+      bakhoor: { title: "Bakhoor", text: "Bakhoor & precious oud" },
+      perfumes: { title: "Perfumes", text: "Fine fragrances" },
+      sprays: { title: "Sprays", text: "For bedding, clothes & your bakhoor" },
+      packages: { title: "Packages", text: "Bakhoor & spray sets" },
     },
   },
   shop: {
     eyebrow: "Shop",
     title: "Our Bestsellers",
     text: "The scents our clients return to, season after season.",
-    tabs: { all: "All", perfumes: "Perfumes", incense: "Incense", gifts: "Gift Sets" },
+    tabs: { all: "All", bakhoor: "Bakhoor", perfumes: "Perfumes", sprays: "Sprays", packages: "Packages" },
     add: "Add to Bag",
-    badges: { new: "New", bestseller: "Bestseller", limited: "Limited" },
+    badges: { new: "New", bestseller: "Bestseller", limited: "Limited", sale: "Sale" },
+    soon: "Coming soon",
+    soonText: "This collection is on its way — check back very soon.",
     promo: {
       title: "Not sure where to start?",
       text: "Try the Discovery Trio — three 15 ml signatures at a special price.",
@@ -45,9 +48,9 @@ const en = {
     quantity: "Quantity",
     add: "Add to Bag",
     notes: "Fragrance notes",
-    shipping: "Complimentary shipping on orders over SAR 500",
+    shipping: "Complimentary shipping on orders over QAR 500",
     total: "Total",
-    category: { perfumes: "Eau de Parfum", incense: "Bakhoor", gifts: "Gift Set" },
+    category: { bakhoor: "Bakhoor", perfumes: "Perfume", sprays: "Fragrance Spray", packages: "Package" },
   },
   story: {
     eyebrow: "Our Story",
@@ -176,20 +179,23 @@ const ar: Dict = {
   collections: {
     eyebrow: "استكشف",
     title: "مجموعاتنا",
-    text: "ثلاثة عوالم من الفخامة، صُنعت بعناية في كل تفصيلة.",
+    text: "أربعة عوالم من الفخامة، صُنعت بعناية في كل تفصيلة.",
     items: {
-      perfumes: { title: "عطور", text: "أو دو بارفان وأطقم اكتشاف" },
-      incense: { title: "بخور", text: "بخور وعود أصيل" },
-      gifts: { title: "أطقم هدايا", text: "أطقم منتقاة في علب مميزة" },
+      bakhoor: { title: "البخور", text: "بخور وعود أصيل" },
+      perfumes: { title: "العطور", text: "عطور فاخرة" },
+      sprays: { title: "البخاخات", text: "للمفارش والملابس ومثبّت للبخور" },
+      packages: { title: "البكجات", text: "بكجات بخور ومرش عطري" },
     },
   },
   shop: {
     eyebrow: "المتجر",
     title: "الأكثر مبيعًا",
     text: "العطور التي يعود إليها عملاؤنا موسمًا بعد موسم.",
-    tabs: { all: "الكل", perfumes: "عطور", incense: "بخور", gifts: "أطقم هدايا" },
+    tabs: { all: "الكل", bakhoor: "البخور", perfumes: "العطور", sprays: "البخاخات", packages: "البكجات" },
     add: "أضف إلى الحقيبة",
-    badges: { new: "جديد", bestseller: "الأكثر مبيعًا", limited: "إصدار محدود" },
+    badges: { new: "جديد", bestseller: "الأكثر مبيعًا", limited: "إصدار محدود", sale: "خصم" },
+    soon: "قريبًا",
+    soonText: "هذا القسم في الطريق — ترقّبوه قريبًا جدًا.",
     promo: {
       title: "لا تعرف من أين تبدأ؟",
       text: "جرّب ثلاثية الاكتشاف ثلاثة عطور بسعة 15 مل بسعر خاص.",
@@ -201,9 +207,9 @@ const ar: Dict = {
     quantity: "الكمية",
     add: "أضف إلى الحقيبة",
     notes: "المكونات العطرية",
-    shipping: "شحن مجاني للطلبات فوق 500 ر.س",
+    shipping: "شحن مجاني للطلبات فوق 500 ر.ق",
     total: "الإجمالي",
-    category: { perfumes: "أو دو بارفان", incense: "بخور", gifts: "طقم هدايا" },
+    category: { bakhoor: "بخور", perfumes: "عطر", sprays: "مرش عطري", packages: "بكج" },
   },
   story: {
     eyebrow: "قصتنا",
@@ -314,7 +320,7 @@ export const dict: Record<Lang, Dict> = { en, ar };
 
 export function formatPrice(value: number, lang: Lang): string {
   const n = Math.round(value).toLocaleString("en-US");
-  return lang === "ar" ? `${n} ر.س` : `SAR ${n}`;
+  return lang === "ar" ? `${n} ر.ق` : `QAR ${n}`;
 }
 
 export const FREE_SHIPPING_THRESHOLD = 500;

@@ -1,25 +1,40 @@
-import signatureWide from "./images/signature-wide.jpg";
-import hero from "./images/hero.jpg";
-import signature from "./images/signature.jpg";
-import catPerfumes from "./images/cat-perfumes.jpg";
-import catIncense from "./images/cat-incense.jpg";
-import catGifts from "./images/cat-gifts.jpg";
-import oudRoyal from "./images/product-oud-royal.jpg";
-import roseMusk from "./images/product-rose-musk.jpg";
-import midnight from "./images/product-midnight.jpg";
-import cashmere from "./images/product-cashmere.jpg";
-import story from "./images/story.jpg";
+import eagle500 from "./images/products/eagle-500.jpg";
+import loveBird500 from "./images/products/love-bird-500.jpg";
+import seagull500 from "./images/products/seagull-500.jpg";
+import seagull250 from "./images/products/seagull-250.jpg";
+import blueBird500 from "./images/products/blue-bird-500.jpg";
+import blueBird250 from "./images/products/blue-bird-250.jpg";
+import flamingo500 from "./images/products/flamingo-500.jpg";
+import flamingo250 from "./images/products/flamingo-250.jpg";
+import freedom500 from "./images/products/freedom-500.jpg";
+import sehrAloud from "./images/products/bakhoor-sehr-aloud.jpg";
+import abaqAlmisk from "./images/products/bakhoor-abaq-almisk.jpg";
+import audBox from "./images/products/aud-chips-box.jpg";
+import giftAloud from "./images/products/gift-set-aloud-eagle.jpg";
+import giftMusk from "./images/products/gift-set-musk-eagle.jpg";
 
+/** Every photograph on the site is the client's own product photography. */
 export const images = {
-  hero,
-  signature,
-  signatureWide,
-  catPerfumes,
-  catIncense,
-  catGifts,
-  oudRoyal,
-  roseMusk,
-  midnight,
-  cashmere,
-  story,
+  // Brand scenes
+  hero: giftAloud,
+  signatureWide: seagull250,
+  story: giftMusk,
+  // Categories
+  catBakhoor: sehrAloud,
+  catSprays: loveBird500,
+  catPerfumes: giftMusk,
+  catPackages: giftAloud,
+  // Products
+  eagle500,
+  loveBird500,
+  seagull500,
+  seagull250,
+  blueBird500,
+  blueBird250,
+  flamingo500,
+  flamingo250,
+  freedom500,
+  sehrAloud,
+  abaqAlmisk,
+  audBox,
 };

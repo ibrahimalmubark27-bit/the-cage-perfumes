@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { defaultSizeIndex, priceFor, type Product } from "../data/products";
+import { defaultSizeIndex, priceFor, sizeAt, wasFor, type Product } from "../data/products";
 import { formatPrice } from "../i18n";
 import { useStore } from "../store";
 import { cn } from "../utils/cn";
@@ -73,6 +73,8 @@ function ProductDetails({ product }: { product: Product }) {
   const description = lang === "ar" ? product.descriptionAr : product.description;
   const unit = priceFor(product, sizeIndex);
   const total = unit * qty;
+  const was = wasFor(product, sizeIndex);
+  const photo = sizeAt(product, sizeIndex).image ?? product.image;
 
   const add = () => {
     addToCart(product, sizeIndex, qty);
@@ -83,7 +85,7 @@ function ProductDetails({ product }: { product: Product }) {
   return (
     <div className="max-h-[92svh] overflow-y-auto rounded-t-3xl bg-cream-50 shadow-lift sm:rounded-3xl md:grid md:max-h-[88vh] md:grid-cols-2 md:overflow-hidden">
       <div className="relative aspect-[4/3] bg-cream-200 md:aspect-auto md:min-h-[540px]">
-        <img src={product.image} alt={name} className="absolute inset-0 h-full w-full object-cover" />
+        <img key={photo} src={photo} alt={name} className="animate-fade-in absolute inset-0 h-full w-full object-cover" />
         {product.badge && (
           <span className="absolute start-5 top-5 bg-cream-50 px-3 py-1.5 text-xs font-medium uppercase tracking-[0.16em] text-ink-900">
             {t.shop.badges[product.badge]}
@@ -132,7 +134,7 @@ function ProductDetails({ product }: { product: Product }) {
                     : "border-ink-900/15 text-ink-700 hover:border-gold-500 hover:text-gold-600"
                 )}
               >
-                {size.label}
+                {lang === "ar" ? size.labelAr : size.label}
               </button>
             ))}
           </div>
@@ -152,6 +154,9 @@ function ProductDetails({ product }: { product: Product }) {
           </div>
           <div className="text-end">
             <p className={LABEL}>{t.modal.total}</p>
+            {was && (
+              <p className="mt-1 text-sm tabular-nums text-ink-500 line-through decoration-[#8c1d24]/70">{formatPrice(was * qty, lang)}</p>
+            )}
             <p className="mt-1 font-display text-4xl leading-none lining-nums tabular-nums text-ink-900">{formatPrice(total, lang)}</p>
           </div>
         </div>
