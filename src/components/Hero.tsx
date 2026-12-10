@@ -68,7 +68,7 @@ function PhotoStrips({ src, alt }: { src: string; alt: string }) {
           <img
             src={src}
             alt=""
-            className="strip__img object-cover object-[80%_center] md:object-[100%_center] lg:object-[85%_center]"
+            className="strip__img object-cover object-[82%_center] lg:object-[70%_center]"
             style={{ width: `${STRIPS * 100}%`, marginLeft: `-${i * 100}%` }}
           />
           {i > 0 && <span className="strip__seam" style={{ animationDelay: `${900 + i * 110}ms` }} />}
@@ -117,31 +117,31 @@ export function Hero() {
 
   return (
     <section id="home" className="marble relative overflow-hidden pt-[72px] lg:pt-[clamp(104px,10.5vw,152px)]">
-      <div className="relative grid md:min-h-[min(78vw,calc(100svh-72px))] lg:min-h-[min(60vw,calc(100svh-10.5vw-24px))] lg:grid-cols-[42%_58%]">
+      <div className="relative grid min-h-[86vw] sm:min-h-[66vw] md:min-h-[min(64vw,calc(100svh-72px))] lg:min-h-[min(60vw,calc(100svh-10.5vw-24px))]">
         {/* Copy */}
-        <div className="relative z-10 order-last mt-4 flex items-center px-6 pb-16 pt-0 sm:px-10 md:order-none md:col-start-1 md:row-start-1 md:mt-0 md:max-w-[50%] md:py-16 md:ps-10 lg:col-start-1 lg:max-w-none lg:pe-8 lg:ps-[12vw]">
+        <div className="relative z-10 col-start-1 row-start-1 flex max-w-[54%] items-center py-8 ps-5 sm:ps-10 md:max-w-[50%] md:py-16 lg:max-w-[46%] lg:pe-8 lg:ps-[9vw]">
           <div>
-            <p className="animate-fade-up mb-6 flex items-center gap-4 text-[11px] uppercase tracking-[0.42em] text-gold-600 lg:mb-8 lg:text-[13px]" style={{ animationDelay: "100ms" }}>
-              <span className="h-px w-10 bg-gold-500" />
+            <p className="animate-fade-up mb-3 flex items-center gap-3 text-[9px] uppercase tracking-[0.36em] text-gold-600 sm:mb-6 sm:gap-4 sm:text-[11px] lg:mb-8 lg:text-[13px]" style={{ animationDelay: "100ms" }}>
+              <span className="h-px w-6 bg-gold-500 sm:w-10" />
               {rtl ? "دار العطور" : "Maison de Parfum"}
             </p>
 
-            <h1 className="font-display text-[clamp(3.1rem,7.8vw,7.25rem)] leading-[1.02] tracking-[-0.02em] text-ink-900">
+            <h1 className="font-display text-[clamp(2.1rem,7.4vw,7rem)] leading-[1.02] tracking-[-0.02em] text-ink-900">
               <SplitLine text={t.hero.title1} delay={250} />
               <SplitLine text={t.hero.title2} delay={650} className="hero-shimmer italic" />
             </h1>
 
-            <div className="hero-rule mt-9 h-[2px] w-[77px] bg-gold-500" />
+            <div className="hero-rule mt-4 h-[2px] w-12 bg-gold-500 sm:mt-9 sm:w-[77px]" />
 
             <p
-              className="animate-fade-up mt-9 max-w-[30.5rem] font-display text-[clamp(1.3rem,2.5vw,2.25rem)] leading-[1.25] text-ink-900"
+              className="animate-fade-up mt-4 max-w-[30.5rem] font-display text-[clamp(0.95rem,2.4vw,2.1rem)] leading-[1.3] text-ink-900 sm:mt-9"
               style={{ animationDelay: "1300ms" }}
             >
               {t.hero.text}
             </p>
 
-            <div className="animate-fade-up mt-12 flex flex-wrap items-center gap-8 lg:mt-14" style={{ animationDelay: "1450ms" }}>
-              <Button onClick={() => scrollTo("shop")} className="btn-sheen">
+            <div className="animate-fade-up mt-5 flex flex-wrap items-center gap-8 sm:mt-12 lg:mt-14" style={{ animationDelay: "1450ms" }}>
+              <Button onClick={() => scrollTo("shop")} className="btn-sheen max-sm:px-4 max-sm:py-2.5 max-sm:text-[10px]">
                 {t.hero.cta}
               </Button>
             </div>
@@ -149,8 +149,8 @@ export function Hero() {
         </div>
 
         {/* Visual — the real photograph assembles itself from falling strips */}
-        <div ref={stage} className="hero-stage relative aspect-[4/5] sm:aspect-[4/3] md:col-start-1 md:row-start-1 md:aspect-auto lg:col-start-2">
-          <div className="hero-mask absolute inset-0 overflow-hidden">
+        <div ref={stage} className="hero-stage relative col-start-1 row-start-1">
+          <div className="absolute inset-0 overflow-hidden">
             <div className={cn("hero-photo absolute inset-[-4%]", rtl && "-scale-x-100")}>
               <PhotoStrips
                 src={images.hero}
@@ -159,7 +159,7 @@ export function Hero() {
             </div>
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 hidden bg-gradient-to-r from-cream-50/90 via-cream-50/45 via-45% to-transparent to-70% md:block lg:hidden rtl:bg-gradient-to-l"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-r from-cream-50/75 via-cream-50/25 via-40% to-transparent to-60% rtl:bg-gradient-to-l"
             />
             <div className="hero-light" aria-hidden="true" />
             <GoldDust density={0.00012} />
