@@ -38,3 +38,24 @@ export const images = {
   abaqAlmisk,
   audBox,
 };
+
+// Real product cut-outs (background removed) for the hero shelf
+import cutEagle from "./images/cutouts/eagle-500.webp";
+import cutLoveBird from "./images/cutouts/love-bird-500.webp";
+import cutSeagull from "./images/cutouts/seagull-500.webp";
+import cutBlueBird from "./images/cutouts/blue-bird-500.webp";
+import cutFlamingo from "./images/cutouts/flamingo-500.webp";
+import cutFreedom from "./images/cutouts/freedom-500.webp";
+import cutSehr from "./images/cutouts/bakhoor-sehr-aloud.webp";
+import cutAbaq from "./images/cutouts/bakhoor-abaq-almisk.webp";
+
+export const cutouts = {
+  eagle: cutEagle,
+  loveBird: cutLoveBird,
+  seagull: cutSeagull,
+  blueBird: cutBlueBird,
+  flamingo: cutFlamingo,
+  freedom: cutFreedom,
+  sehr: cutSehr,
+  abaq: cutAbaq,
+};

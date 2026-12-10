@@ -75,7 +75,7 @@ export function Header() {
       <header
         className={cn(
           "fixed inset-x-0 top-0 z-40 transition-[background-color,box-shadow] duration-300",
-          scrolled ? "bg-cream-100/92 shadow-[0_1px_0_0_rgb(27_25_22/0.09)] backdrop-blur-md" : "bg-cream-100"
+          scrolled ? "bg-cream-100/92 shadow-[0_1px_0_0_rgb(27_25_22/0.09)] backdrop-blur-md" : "header--over-hero bg-transparent"
         )}
       >
         <div

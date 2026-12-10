@@ -7,6 +7,9 @@ const en = {
     title2: "Fragrances",
     text: "A curated collection of luxury scents, crafted to leave a lasting impression.",
     cta: "Shop Now",
+    hint: "Hover the shelf and choose your scent",
+    view: "View all products",
+    close: "Close",
   },
   features: [{ title: "Premium Ingredients" }, { title: "Long Lasting" }, { title: "Luxury Packaging" }],
   signature: {
@@ -166,6 +169,9 @@ const ar: Dict = {
     title2: "بتوقيعك",
     text: "مجموعة منتقاة من العطور الفاخرة، صُنعت لتبقى أثرًا لا يُنسى.",
     cta: "تسوّق الآن",
+    hint: "مرّر على الرف واختر عطرك",
+    view: "عرض كل المنتجات",
+    close: "إغلاق",
   },
   features: [{ title: "مكوّنات فاخرة" }, { title: "ثبات يدوم" }, { title: "تغليف فاخر" }],
   signature: {
