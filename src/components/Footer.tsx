@@ -85,7 +85,7 @@ export function Footer() {
               </li>
               <li className="flex items-center gap-3">
                 <PhoneIcon className="h-5 w-5 shrink-0 text-gold-600" />
-                <a href="tel:+966110000000" dir="ltr" className="tabular-nums transition-colors duration-200 hover:text-ink-900">
+                <a href="tel:+97400000000" dir="ltr" className="tabular-nums transition-colors duration-200 hover:text-ink-900">
                   {t.footer.phone}
                 </a>
               </li>
