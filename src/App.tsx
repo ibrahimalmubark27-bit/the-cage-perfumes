@@ -40,7 +40,7 @@ function Site() {
       <Header />
 
       {/* Sections sit inside a thin page frame, as in the brand design */}
-      <main className="px-3 sm:px-4 lg:px-[1.5vw]">
+      <main className="sm:px-4 lg:px-[1.5vw]">
         <Hero />
         <Features />
         <Marquee

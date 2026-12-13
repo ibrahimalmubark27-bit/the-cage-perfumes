@@ -68,7 +68,7 @@ function PhotoStrips({ src, alt }: { src: string; alt: string }) {
           <img
             src={src}
             alt=""
-            className="strip__img object-cover object-[82%_center] lg:object-[70%_center]"
+            className="strip__img object-cover object-[100%_center] sm:object-[82%_center] lg:object-[70%_center]"
             style={{ width: `${STRIPS * 100}%`, marginLeft: `-${i * 100}%` }}
           />
           {i > 0 && <span className="strip__seam" style={{ animationDelay: `${900 + i * 110}ms` }} />}
@@ -117,31 +117,32 @@ export function Hero() {
 
   return (
     <section id="home" className="marble relative overflow-hidden pt-[72px] lg:pt-[clamp(104px,10.5vw,152px)]">
-      <div className="relative grid min-h-[86vw] sm:min-h-[66vw] md:min-h-[min(64vw,calc(100svh-72px))] lg:min-h-[min(60vw,calc(100svh-10.5vw-24px))]">
+      <div className="relative grid sm:min-h-[66vw] md:min-h-[min(64vw,calc(100svh-72px))] lg:min-h-[min(60vw,calc(100svh-10.5vw-24px))]">
         {/* Copy */}
-        <div className="relative z-10 col-start-1 row-start-1 flex max-w-[54%] items-center py-8 ps-5 sm:ps-10 md:max-w-[50%] md:py-16 lg:max-w-[46%] lg:pe-8 lg:ps-[9vw]">
+        <div className="relative z-10 col-start-1 row-start-2 flex items-center justify-center px-6 pb-12 pt-8 text-center sm:row-start-1 sm:max-w-[54%] sm:justify-start sm:px-0 sm:py-8 sm:ps-10 sm:text-start md:max-w-[50%] md:py-16 lg:max-w-[46%] lg:pe-8 lg:ps-[9vw]">
           <div>
-            <p className="animate-fade-up mb-3 flex items-center gap-3 text-[9px] uppercase tracking-[0.36em] text-gold-600 sm:mb-6 sm:gap-4 sm:text-[11px] lg:mb-8 lg:text-[13px]" style={{ animationDelay: "100ms" }}>
+            <p className="animate-fade-up mb-4 flex items-center justify-center gap-3 text-[10px] sm:justify-start uppercase tracking-[0.36em] text-gold-600 sm:mb-6 sm:gap-4 sm:text-[11px] lg:mb-8 lg:text-[13px]" style={{ animationDelay: "100ms" }}>
               <span className="h-px w-6 bg-gold-500 sm:w-10" />
               {rtl ? "دار العطور" : "Maison de Parfum"}
+              <span className="h-px w-6 bg-gold-500 sm:hidden" />
             </p>
 
-            <h1 className="font-display text-[clamp(2.1rem,7.4vw,7rem)] leading-[1.02] tracking-[-0.02em] text-ink-900">
+            <h1 className="font-display text-[clamp(2.8rem,12vw,3.4rem)] sm:text-[clamp(2.1rem,7.4vw,7rem)] leading-[1.02] tracking-[-0.02em] text-ink-900">
               <SplitLine text={t.hero.title1} delay={250} />
               <SplitLine text={t.hero.title2} delay={650} className="hero-shimmer italic" />
             </h1>
 
-            <div className="hero-rule mt-4 h-[2px] w-12 bg-gold-500 sm:mt-9 sm:w-[77px]" />
+            <div className="hero-rule mx-auto mt-5 h-[2px] w-12 bg-gold-500 sm:mx-0 sm:mt-9 sm:w-[77px]" />
 
             <p
-              className="animate-fade-up mt-4 max-w-[30.5rem] font-display text-[clamp(0.95rem,2.4vw,2.1rem)] leading-[1.3] text-ink-900 sm:mt-9"
+              className="animate-fade-up mx-auto mt-5 max-w-[30.5rem] font-display text-[1.2rem] sm:mx-0 sm:text-[clamp(0.95rem,2.4vw,2.1rem)] leading-[1.3] text-ink-900 sm:mt-9"
               style={{ animationDelay: "1300ms" }}
             >
               {t.hero.text}
             </p>
 
-            <div className="animate-fade-up mt-5 flex flex-wrap items-center gap-8 sm:mt-12 lg:mt-14" style={{ animationDelay: "1450ms" }}>
-              <Button onClick={() => scrollTo("shop")} className="btn-sheen max-sm:px-4 max-sm:py-2.5 max-sm:text-[10px]">
+            <div className="animate-fade-up mt-7 flex flex-wrap items-center justify-center gap-8 sm:mt-12 sm:justify-start lg:mt-14" style={{ animationDelay: "1450ms" }}>
+              <Button onClick={() => scrollTo("shop")} className="btn-sheen">
                 {t.hero.cta}
               </Button>
             </div>
@@ -149,7 +150,7 @@ export function Hero() {
         </div>
 
         {/* Visual — the real photograph assembles itself from falling strips */}
-        <div ref={stage} className="hero-stage relative col-start-1 row-start-1">
+        <div ref={stage} className="hero-stage relative col-start-1 row-start-1 aspect-[1/1.02] sm:aspect-auto">
           <div className="absolute inset-0 overflow-hidden">
             <div className={cn("hero-photo absolute inset-[-4%]", rtl && "-scale-x-100")}>
               <PhotoStrips
@@ -159,7 +160,7 @@ export function Hero() {
             </div>
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-gradient-to-r from-cream-50/75 via-cream-50/25 via-40% to-transparent to-60% rtl:bg-gradient-to-l"
+              className="pointer-events-none absolute inset-0 hidden bg-gradient-to-r from-cream-50/75 sm:block via-cream-50/25 via-40% to-transparent to-60% rtl:bg-gradient-to-l"
             />
             <div className="hero-light" aria-hidden="true" />
             <GoldDust density={0.00012} />

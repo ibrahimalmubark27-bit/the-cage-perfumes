@@ -15,7 +15,7 @@ const BADGE_STYLES: Record<Badge, string> = {
 };
 
 /** Flex item widths keep 2 / 4 per row and let an incomplete last row sit centred. */
-const CARD_WIDTH = "w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(25%-1.125rem)]";
+const CARD_WIDTH = "w-[calc(50%-0.375rem)] sm:w-[calc(50%-0.75rem)] lg:w-[calc(25%-1.125rem)]";
 
 /** Shop sections, in the order the client asked for — each one has its own heading and anchor. */
 const SECTIONS: Category[] = ["bakhoor", "perfumes", "sprays", "packages"];
@@ -115,7 +115,7 @@ export function FeaturedProducts() {
                 </div>
               </Reveal>
 
-              <div className="mt-10 flex flex-wrap justify-center gap-x-6 gap-y-12">
+              <div className="mt-8 flex flex-wrap justify-center gap-x-3 gap-y-9 sm:mt-10 sm:gap-x-6 sm:gap-y-12">
                 {list.map((product, i) => (
                   <ProductCard key={product.id} product={product} index={i} />
                 ))}
@@ -182,7 +182,7 @@ function ProductCard({ product, index }: { product: Product; index: number }) {
           {product.badge && (
             <span
               className={cn(
-                "absolute start-4 top-4 px-3 py-1.5 text-xs font-medium uppercase tracking-[0.16em]",
+                "absolute start-2 top-2 px-2 py-1 text-[10px] font-medium uppercase tracking-[0.1em] sm:start-4 sm:top-4 sm:px-3 sm:py-1.5 sm:text-xs sm:tracking-[0.16em]",
                 BADGE_STYLES[product.badge]
               )}
             >
@@ -197,7 +197,7 @@ function ProductCard({ product, index }: { product: Product; index: number }) {
               quickAdd();
             }}
             className={cn(
-              "absolute inset-x-4 bottom-4 flex items-center justify-center gap-2.5 bg-cream-50 px-4 py-3.5 text-xs font-medium uppercase tracking-[0.2em] text-ink-900 shadow-soft transition-all duration-300 ease-out-expo hover:bg-ink-900 hover:text-cream-50 active:scale-[0.98]",
+              "absolute inset-x-2 bottom-2 flex items-center justify-center gap-1.5 bg-cream-50/95 px-2 py-2.5 text-[11px] font-medium uppercase tracking-[0.06em] sm:inset-x-4 sm:bottom-4 sm:gap-2.5 sm:px-4 sm:py-3.5 sm:text-xs sm:tracking-[0.2em] text-ink-900 shadow-soft transition-all duration-300 ease-out-expo hover:bg-ink-900 hover:text-cream-50 active:scale-[0.98]",
               "lg:[@media(hover:hover)]:translate-y-3 lg:[@media(hover:hover)]:opacity-0 lg:[@media(hover:hover)]:group-hover:translate-y-0 lg:[@media(hover:hover)]:group-hover:opacity-100",
               "lg:[@media(hover:hover)]:focus-visible:translate-y-0 lg:[@media(hover:hover)]:focus-visible:opacity-100"
             )}
@@ -208,22 +208,22 @@ function ProductCard({ product, index }: { product: Product; index: number }) {
         </div>
         </Tilt>
 
-        <div className="mt-5 flex items-start justify-between gap-4">
+        <div className="mt-3 flex flex-col gap-1.5 sm:mt-5 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
           <div className="min-w-0">
-            <h3 className="font-display text-2xl leading-[1.15] text-ink-900">{name}</h3>
-            <p className="mt-1.5 text-sm leading-snug text-ink-500">{notes}</p>
+            <h3 className="font-display text-lg leading-[1.15] text-ink-900 sm:text-2xl">{name}</h3>
+            <p className="mt-1 line-clamp-2 text-xs leading-snug text-ink-500 sm:mt-1.5 sm:line-clamp-none sm:text-sm">{notes}</p>
           </div>
-          <div className="shrink-0 whitespace-nowrap pt-1 text-end tabular-nums">
+          <div className="flex shrink-0 items-baseline gap-2 whitespace-nowrap tabular-nums sm:block sm:pt-1 sm:text-end">
             <p className="text-base text-ink-900">{formatPrice(priceFor(product, sizeIndex), lang)}</p>
             {wasFor(product, sizeIndex) && (
-              <p className="mt-0.5 text-sm text-ink-500 line-through decoration-[#8c1d24]/70">
+              <p className="text-xs text-ink-500 line-through sm:mt-0.5 sm:text-sm decoration-[#8c1d24]/70">
                 {formatPrice(wasFor(product, sizeIndex)!, lang)}
               </p>
             )}
           </div>
         </div>
 
-        <div className="mt-3 flex items-center gap-2">
+        <div className="mt-2 flex items-center gap-2 sm:mt-3">
           <Stars value={product.rating} />
           <span className="text-xs tabular-nums text-ink-500">{product.rating.toFixed(1)}</span>
         </div>

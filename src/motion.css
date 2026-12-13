@@ -525,3 +525,7 @@
   .shelf__drop { opacity: 1; transform: none; animation: none !important; }
   .shelf__lift { transition: none; }
 }
+
+/* Horizontal rails on phones: keep swipe, hide the bar */
+.no-scrollbar { scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
