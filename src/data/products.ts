@@ -86,6 +86,24 @@ export const products: Product[] = [
     sizes: [{ label: "5 tolas", labelAr: "5 تولات", price: 155, was: 300, default: true }],
   },
 
+  // ——— Perfumes ———
+  {
+    id: "feather",
+    category: "perfumes",
+    name: "Feather",
+    nameAr: "Feather",
+    notes: "Leather, woods, black leather, oud, incense",
+    notesAr: "اللذر، الأخشاب، الجلد الأسود، العود، البخور",
+    description:
+      "A warm leather fragrance for men. A winter scent that takes you into a world of luxury and warmth, where deep woods embrace rich leather and threads of incense lend an aura of mystery and presence. A captivating, warm composition full of character that leaves a deep, unforgettable trail.",
+    descriptionAr:
+      "عطر رجالي لذر دافئ، يتكوّن من اللذر والأخشاب والجلد الأسود والعود والبخور. عطر شتوي يأخذك إلى عالم من الفخامة والدفء، حيث تتعانق نفحات الأخشاب العميقة مع عبق الجلد الغني، وتنساب خيوط البخور لتمنح العطر هالة من الغموض والهيبة. تركيبة آسرة، دافئة ومفعمة بالشخصية، تترك أثراً عميقاً وحضوراً لا يُنسى.",
+    image: images.feather100,
+    badge: "new",
+    rating: 4.9,
+    sizes: [{ label: "100 ml", labelAr: "100 مل", price: 189, default: true }],
+  },
+
   // ——— Sprays ———
   {
     id: "eagle",
@@ -170,7 +188,7 @@ export const products: Product[] = [
 ];
 
 /** Sections whose products have not been sent yet — shown as "coming soon". */
-export const COMING_SOON: Category[] = ["perfumes", "packages"];
+export const COMING_SOON: Category[] = ["packages"];
 
 export function getProduct(id: string): Product | undefined {
   return products.find((p) => p.id === id);

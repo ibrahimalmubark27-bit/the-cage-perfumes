@@ -37,7 +37,7 @@ const STRIPS = 7;
  * below in turn and lock together — a gold seam flashes along each join.
  * Starts once the opening intro has lifted.
  */
-function PhotoStrips({ src, alt }: { src: string; alt: string }) {
+function PhotoStrips({ src, alt, rtl }: { src: string; alt: string; rtl: boolean }) {
   const [go, setGo] = useState(false);
 
   useEffect(() => {
@@ -68,7 +68,12 @@ function PhotoStrips({ src, alt }: { src: string; alt: string }) {
           <img
             src={src}
             alt=""
-            className="strip__img object-cover object-[100%_center] sm:object-[82%_center] lg:object-[70%_center]"
+            className={cn(
+              "strip__img object-cover",
+              rtl
+                ? "object-[0%_center] sm:object-[18%_center] lg:object-[30%_center]"
+                : "object-[100%_center] sm:object-[82%_center] lg:object-[70%_center]",
+            )}
             style={{ width: `${STRIPS * 100}%`, marginLeft: `-${i * 100}%` }}
           />
           {i > 0 && <span className="strip__seam" style={{ animationDelay: `${900 + i * 110}ms` }} />}
@@ -152,9 +157,10 @@ export function Hero() {
         {/* Visual — the real photograph assembles itself from falling strips */}
         <div ref={stage} className="hero-stage relative col-start-1 row-start-1 aspect-[1/1.02] sm:aspect-auto">
           <div className="absolute inset-0 overflow-hidden">
-            <div className={cn("hero-photo absolute inset-[-4%]", rtl && "-scale-x-100")}>
+            <div className="hero-photo absolute inset-[-4%]">
               <PhotoStrips
-                src={images.hero}
+                rtl={rtl}
+                src={rtl ? images.heroRtl : images.hero}
                 alt={rtl ? "قنينة عطر سوداء داخل قفص ذهبي على قاعدة رخامية" : "Black perfume bottle inside a golden cage on a marble pedestal"}
               />
             </div>
